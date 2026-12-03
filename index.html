@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#142b50">
+    <meta name="description" content="BERVIC - Sistema de Ordens de Serviço">
+    <title>BERVIC | Ordens de Serviço</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#111111">
+</head>
+<body>
+<header class="topbar">
+    <div class="brand">
+        <div class="brand-icon">B</div>
+        <div>
+            <h1>BERVIC</h1>
+            <span>SISTEMA DE ORDENS DE SERVIÇO</span>
+        </div>
+    </div>
+    <div class="top-actions">
+        <span id="storageStatus" class="storage-status">Armazenamento local</span>
+        <button class="btn btn-outline" onclick="chooseFolder()">📁 Pasta TXT</button>
+    </div>
+</header>
+
+<div class="app-layout">
+    <aside class="sidebar">
+        <div class="sidebar-label">MENU PRINCIPAL</div>
+        <button class="nav-btn active" data-page="newPage" onclick="showPage('newPage',this)">
+            <span>＋</span> Nova OS
+        </button>
+        <button class="nav-btn" data-page="historyPage" onclick="showPage('historyPage',this)">
+            <span>▤</span> Histórico de OS
+        </button>
+        <div class="sidebar-label">GERENCIAMENTO</div>
+        <button class="nav-btn" onclick="exportBackup()">
+            <span>↓</span> Backup JSON
+        </button>
+        <button class="nav-btn" onclick="document.getElementById('backupInput').click()">
+            <span>↑</span> Restaurar backup
+        </button>
+        <input type="file" id="backupInput" accept=".json,application/json" hidden onchange="importBackup(event)">
+        <div class="sidebar-footer">
+            <strong>BERVIC</strong>
+            <span>Gestão de serviços automotivos</span>
+            <span>Versão 2.0</span>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <!-- NOVA OS -->
+        <section id="newPage" class="page active">
+            <div class="page-heading">
+                <div>
+                    <span class="eyebrow">GERENCIAMENTO</span>
+                    <h2 id="formTitle">Nova Ordem de Serviço</h2>
+                    <p>Preencha os dados para registrar uma nova ordem.</p>
+                </div>
+                <span class="page-tag">BERVIC / OS</span>
+            </div>
+
+            <form id="osForm">
+                <input type="hidden" id="editingId">
+
+                <div class="form-section">
+                    <div class="section-title">
+                        <span class="section-number">01</span>
+                        <div>
+                            <h3>Dados do cliente</h3>
+                            <p>Identificação do proprietário do veículo.</p>
+                        </div>
+                    </div>
+                    <div class="form-grid">
+                        <div class="field full">
+                            <label for="clientName">Nome completo *</label>
+                            <input id="clientName" required maxlength="120" placeholder="Nome do cliente">
+                        </div>
+                        <div class="field">
+                            <label for="clientPhone">Telefone / WhatsApp</label>
+                            <input id="clientPhone" placeholder="(00) 00000-0000">
+                        </div>
+                        <div class="field">
+                            <label for="osDate">Data da OS *</label>
+                            <input type="date" id="osDate" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <div class="section-title">
+                        <span class="section-number">02</span>
+                        <div>
+                            <h3>Identificação do veículo</h3>
+                            <p>Dados necessários para identificar o automóvel.</p>
+                        </div>
+                    </div>
+                    <div class="form-grid">
+                        <div class="field">
+                            <label for="vehicleBrand">Marca</label>
+                            <input id="vehicleBrand" placeholder="Ex.: Volkswagen">
+                        </div>
+                        <div class="field">
+                            <label for="vehicleModel">Modelo *</label>
+                            <input id="vehicleModel" required placeholder="Ex.: Gol 1.6">
+                        </div>
+                        <div class="field">
+                            <label for="vehicleYear">Ano</label>
+                            <input id="vehicleYear" placeholder="Ex.: 2015">
+                        </div>
+                        <div class="field">
+                            <label for="vehiclePlate">Placa do veículo *</label>
+                            <input id="vehiclePlate" required maxlength="8"
+                                   placeholder="ABC1D23" autocomplete="off">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <div class="section-title">
+                        <span class="section-number">03</span>
+                        <div>
+                            <h3>Serviços e peças</h3>
+                            <p>Adicione todos os itens utilizados nesta OS.</p>
+                        </div>
+                    </div>
+
+                    <div class="items-header">
+                        <span>DESCRIÇÃO</span>
+                        <span>TIPO</span>
+                        <span>QTD.</span>
+                        <span>VALOR UNIT.</span>
+                        <span>TOTAL</span>
+                        <span></span>
+                    </div>
+                    <div id="itemsContainer"></div>
+
+                    <button type="button" class="btn btn-add" onclick="addItem()">
+                        ＋ Adicionar serviço ou peça
+                    </button>
+
+                    <div class="totals">
+                        <div>
+                            <span>Mão de obra</span>
+                            <strong id="laborTotal">R$ 0,00</strong>
+                        </div>
+                        <div>
+                            <span>Peças</span>
+                            <strong id="partsTotal">R$ 0,00</strong>
+                        </div>
+                        <div class="grand-total">
+                            <span>VALOR TOTAL</span>
+                            <strong id="grandTotal">R$ 0,00</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <div class="section-title">
+                        <span class="section-number">04</span>
+                        <div>
+                            <h3>Informações adicionais</h3>
+                            <p>Observações e detalhes da ordem de serviço.</p>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label for="observations">Observações</label>
+                        <textarea id="observations" rows="4"
+                            placeholder="Descreva informações adicionais..."></textarea>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-outline" onclick="resetForm()">
+                        Limpar formulário
+                    </button>
+                    <button type="submit" class="btn btn-primary" id="saveButton">
+                        ✓ Salvar Ordem de Serviço
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <!-- HISTÓRICO -->
+        <section id="historyPage" class="page">
+            <div class="page-heading">
+                <div>
+                    <span class="eyebrow">CONSULTA E CONTROLE</span>
+                    <h2>Histórico de OS</h2>
+                    <p>Pesquise, consulte, edite ou baixe suas ordens.</p>
+                </div>
+                <button class="btn btn-primary" onclick="showPage('newPage')">
+                    ＋ Nova OS
+                </button>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span>ORDENS CADASTRADAS</span>
+                    <strong id="statCount">0</strong>
+                </div>
+                <div class="stat-card">
+                    <span>VALOR TOTAL REGISTRADO</span>
+                    <strong id="statValue">R$ 0,00</strong>
+                </div>
+            </div>
+
+            <div class="search-panel">
+                <div class="search-box">
+                    <span>⌕</span>
+                    <input id="searchInput" type="search"
+                        placeholder="Pesquisar por nome, placa, modelo ou número da OS..."
+                        oninput="renderHistory()">
+                </div>
+                <button class="btn btn-outline" onclick="clearSearch()">Limpar pesquisa</button>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nº OS</th>
+                            <th>CLIENTE</th>
+                            <th>VEÍCULO</th>
+                            <th>PLACA</th>
+                            <th>DATA</th>
+                            <th>VALOR</th>
+                            <th>AÇÕES</th>
+                        </tr>
+                    </thead>
+                    <tbody id="historyTable"></tbody>
+                </table>
+                <div id="emptyHistory" class="empty-state">
+                    <div>▤</div>
+                    <h3>Nenhuma OS encontrada</h3>
+                    <p>Cadastre uma ordem ou altere os termos da pesquisa.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<!-- MODAL DE DETALHES -->
+<div id="detailModal" class="modal" aria-hidden="true">
+    <div class="modal-content">
+        <div class="modal-heading">
+            <div>
+                <span class="eyebrow">DETALHES DO REGISTRO</span>
+                <h2>Ordem de Serviço</h2>
+            </div>
+            <button class="close-btn" onclick="closeModal()">×</button>
+        </div>
+        <div id="detailContent"></div>
+        <div class="modal-actions">
+            <button class="btn btn-outline" onclick="downloadCurrentTXT()">↓ TXT</button>
+            <button class="btn btn-outline" onclick="printCurrentOS()">▣ Imprimir / PDF</button>
+            <button class="btn btn-primary" onclick="shareCurrentOS()">WhatsApp</button>
+        </div>
+    </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<footer class="app-footer">
+    BERVIC © <span id="currentYear"></span> — Sistema de Ordens de Serviço
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

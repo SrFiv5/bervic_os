@@ -1,0 +1,23 @@
+{
+  "name": "BERVIC - Oficina Mecânica",
+  "short_name": "BERVIC",
+  "description": "Sistema de gerenciamento de ordens de serviço automotivas.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#111111",
+  "theme_color": "#111111",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "./img/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./img/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
