@@ -1,7 +1,8 @@
+
 {
   "name": "BERVIC - Oficina Mecânica",
   "short_name": "BERVIC",
-  "description": "Sistema de gerenciamento de ordens de serviço automotivas.",
+  "description": "Sistema de gerenciamento de orçamentos automotivos.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

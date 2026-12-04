@@ -1,11 +1,12 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#142b50">
-    <meta name="description" content="BERVIC - Sistema de Ordens de Serviço">
-    <title>BERVIC | Ordens de Serviço</title>
+    <meta name="description" content="BERVIC - Sistema de Orçamento">
+    <title>BERVIC | Orçamento</title>
     <link rel="stylesheet" href="style.css">
     <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#111111">
@@ -16,7 +17,7 @@
         <div class="brand-icon">B</div>
         <div>
             <h1>BERVIC</h1>
-            <span>SISTEMA DE ORDENS DE SERVIÇO</span>
+            <span>SISTEMA DE ORÇAMENTO</span>
         </div>
     </div>
     <div class="top-actions">
@@ -29,10 +30,10 @@
     <aside class="sidebar">
         <div class="sidebar-label">MENU PRINCIPAL</div>
         <button class="nav-btn active" data-page="newPage" onclick="showPage('newPage',this)">
-            <span>＋</span> Nova OS
+            <span>＋</span> Novo Orçamento
         </button>
         <button class="nav-btn" data-page="historyPage" onclick="showPage('historyPage',this)">
-            <span>▤</span> Histórico de OS
+            <span>▤</span> Histórico de Orçamentos
         </button>
         <div class="sidebar-label">GERENCIAMENTO</div>
         <button class="nav-btn" onclick="exportBackup()">
@@ -51,15 +52,15 @@
 
     <main class="main-content">
 
-        <!-- NOVA OS -->
+        <!-- NOVO ORÇAMENTO -->
         <section id="newPage" class="page active">
             <div class="page-heading">
                 <div>
                     <span class="eyebrow">GERENCIAMENTO</span>
-                    <h2 id="formTitle">Nova Ordem de Serviço</h2>
-                    <p>Preencha os dados para registrar uma nova ordem.</p>
+                    <h2 id="formTitle">Novo Orçamento</h2>
+                    <p>Preencha os dados para registrar um novo orçamento.</p>
                 </div>
-                <span class="page-tag">BERVIC / OS</span>
+                <span class="page-tag">BERVIC / ORÇAMENTO</span>
             </div>
 
             <form id="osForm">
@@ -83,7 +84,7 @@
                             <input id="clientPhone" placeholder="(00) 00000-0000">
                         </div>
                         <div class="field">
-                            <label for="osDate">Data da OS *</label>
+                            <label for="osDate">Data do orçamento *</label>
                             <input type="date" id="osDate" required>
                         </div>
                     </div>
@@ -123,7 +124,7 @@
                         <span class="section-number">03</span>
                         <div>
                             <h3>Serviços e peças</h3>
-                            <p>Adicione todos os itens utilizados nesta OS.</p>
+                            <p>Adicione todos os itens utilizados neste orçamento.</p>
                         </div>
                     </div>
 
@@ -162,7 +163,7 @@
                         <span class="section-number">04</span>
                         <div>
                             <h3>Informações adicionais</h3>
-                            <p>Observações e detalhes da ordem de serviço.</p>
+                            <p>Observações e detalhes do orçamento.</p>
                         </div>
                     </div>
                     <div class="field">
@@ -177,7 +178,7 @@
                         Limpar formulário
                     </button>
                     <button type="submit" class="btn btn-primary" id="saveButton">
-                        ✓ Salvar Ordem de Serviço
+                        ✓ Salvar Orçamento
                     </button>
                 </div>
             </form>
@@ -188,17 +189,17 @@
             <div class="page-heading">
                 <div>
                     <span class="eyebrow">CONSULTA E CONTROLE</span>
-                    <h2>Histórico de OS</h2>
-                    <p>Pesquise, consulte, edite ou baixe suas ordens.</p>
+                    <h2>Histórico de Orçamentos</h2>
+                    <p>Pesquise, consulte, edite ou baixe seus orçamentos.</p>
                 </div>
                 <button class="btn btn-primary" onclick="showPage('newPage')">
-                    ＋ Nova OS
+                    ＋ Novo Orçamento
                 </button>
             </div>
 
             <div class="stats-grid">
                 <div class="stat-card">
-                    <span>ORDENS CADASTRADAS</span>
+                    <span>ORÇAMENTOS CADASTRADOS</span>
                     <strong id="statCount">0</strong>
                 </div>
                 <div class="stat-card">
@@ -211,7 +212,7 @@
                 <div class="search-box">
                     <span>⌕</span>
                     <input id="searchInput" type="search"
-                        placeholder="Pesquisar por nome, placa, modelo ou número da OS..."
+                        placeholder="Pesquisar por nome, placa, modelo ou número do orçamento..."
                         oninput="renderHistory()">
                 </div>
                 <button class="btn btn-outline" onclick="clearSearch()">Limpar pesquisa</button>
@@ -221,7 +222,7 @@
                 <table>
                     <thead>
                         <tr>
-                            <th>Nº OS</th>
+                            <th>Nº ORÇAMENTO</th>
                             <th>CLIENTE</th>
                             <th>VEÍCULO</th>
                             <th>PLACA</th>
@@ -234,8 +235,8 @@
                 </table>
                 <div id="emptyHistory" class="empty-state">
                     <div>▤</div>
-                    <h3>Nenhuma OS encontrada</h3>
-                    <p>Cadastre uma ordem ou altere os termos da pesquisa.</p>
+                    <h3>Nenhum orçamento encontrado</h3>
+                    <p>Cadastre um orçamento ou altere os termos da pesquisa.</p>
                 </div>
             </div>
         </section>
@@ -249,7 +250,7 @@
         <div class="modal-heading">
             <div>
                 <span class="eyebrow">DETALHES DO REGISTRO</span>
-                <h2>Ordem de Serviço</h2>
+                <h2>Orçamento</h2>
             </div>
             <button class="close-btn" onclick="closeModal()">×</button>
         </div>
@@ -265,7 +266,7 @@
 <div id="toast" class="toast"></div>
 
 <footer class="app-footer">
-    BERVIC © <span id="currentYear"></span> — Sistema de Ordens de Serviço
+    BERVIC © <span id="currentYear"></span> — Sistema de Orçamentos
 </footer>
 
 <script src="script.js"></script>

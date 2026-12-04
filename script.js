@@ -1,8 +1,7 @@
-
 "use strict";
 
 /* ==========================================
-   BERVIC - SISTEMA DE ORDENS DE SERVIÇO
+   BERVIC - SISTEMA DE ORÇAMENTOS
    ========================================== */
 
 const STORAGE_KEY = "bervic_ordens_v2";
@@ -340,7 +339,7 @@ function saveOS(event) {
             if (!persistOrders()) return;
 
             saveTXTFile(orders[index]);
-            toast("Ordem de Serviço atualizada!");
+            toast("ORÇAMENTO atualizada!");
         } else {
             const os = {
                 id: generateId(),
@@ -357,7 +356,7 @@ function saveOS(event) {
             }
 
             saveTXTFile(os);
-            toast("Ordem de Serviço cadastrada!");
+            toast("ORÇAMENTO cadastrada!");
         }
 
         resetForm();
@@ -375,8 +374,8 @@ function resetForm() {
     $("editingId").value = "";
     $("osDate").value = today();
     $("itemsContainer").innerHTML = "";
-    $("formTitle").textContent = "Nova Ordem de Serviço";
-    $("saveButton").textContent = "✓ Salvar Ordem de Serviço";
+    $("formTitle").textContent = "Nova ORÇAMENTO";
+    $("saveButton").textContent = "✓ Salvar ORÇAMENTO";
 
     addItem();
     calculateTotals();
@@ -409,7 +408,7 @@ function editOS(id) {
     if (!os.items.length) addItem();
 
     $("formTitle").textContent = "Editar OS #" + os.number;
-    $("saveButton").textContent = "✓ Atualizar Ordem de Serviço";
+    $("saveButton").textContent = "✓ Atualizar ORÇAMENTO";
 
     closeModal();
     showPage("newPage");
@@ -622,10 +621,10 @@ function makeTXT(os) {
     const lines = [
         "==================================================",
         "                    BERVIC",
-        "              ORDEM DE SERVIÇO",
+        "              ORÇAMENTO",
         "==================================================",
         "",
-        `ORDEM DE SERVIÇO: ${os.number}`,
+        `ORÇAMENTO: ${os.number}`,
         `IDENTIFICADOR: ${os.id}`,
         `DATA: ${formatDate(os.date)}`,
         "",
@@ -665,7 +664,7 @@ function makeTXT(os) {
         os.observations || "Nenhuma observação.",
         "",
         "==================================================",
-        "             BERVIC - ORDEM DE SERVIÇO",
+        "             BERVIC - ORÇAMENTO",
         "=================================================="
     );
 
@@ -788,8 +787,8 @@ function createPrintHTML(os) {
         <div id="printArea">
             <div class="print-header">
                 <h1>BERVIC</h1>
-                <p>SISTEMA DE ORDENS DE SERVIÇO</p>
-                <h2>ORDEM DE SERVIÇO Nº ${safe(os.number)}</h2>
+                <p>SISTEMA DE ORÇAMENTOS</p>
+                <h2>ORÇAMENTO Nº ${safe(os.number)}</h2>
             </div>
 
             <div class="print-section">
@@ -877,7 +876,7 @@ function shareCurrentOS() {
     const os = currentOS;
 
     const text = [
-        `*BERVIC - ORDEM DE SERVIÇO #${os.number}*`,
+        `*BERVIC - ORÇAMENTO #${os.number}*`,
         "",
         `*Cliente:* ${os.client.name}`,
         `*Telefone:* ${os.client.phone || "Não informado"}`,
